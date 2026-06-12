@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine - Brutos Ametista</title>
+  <meta name="description" content="Vitrine de produtos Brutos Ametista — brincos, terços e pulseiras brutas de alta qualidade em Limeira-SP.">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="pt-BR">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Demonstração de Vitrine - Brutos Ametista">
+  <meta property="og:description" content="Vitrine de produtos Brutos Ametista — brincos, terços e pulseiras brutas de alta qualidade em Limeira-SP.">
+  <meta property="og:image" content="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.brutosametista.com.br/vitrine.html">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --roxo:        #5B21B6;
+      --roxo-medio:  #7C3AED;
+      --roxo-claro:  #9333EA;
+      --lilas:       #A78BFA;
+      --lilas-claro: #C4B5FD;
+      --lilas-suave: #EDE9FE;
+      --lilas-bg:    #F5F0FF;
+      --branco:      #FFFFFF;
+      --texto-escuro:#1A0533;
+      --texto-medio: #4B3A6E;
+      --borda:       #DDD6FE;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html, body {
+      font-family: 'Jost', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      background: var(--texto-escuro);
+    }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed;
+      top: 0;
+      height: 80px;
+      width: 100%;
+      z-index: 10;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 2px 24px rgba(91,33,182,0.1);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+
+    nav a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--texto-escuro);
+      padding: 8px 16px;
+      border-radius: 100px;
+      transition: var(--transition);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--lilas-suave);
+      color: var(--roxo-medio);
+    }
+
+    .btn-header-wa {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--roxo-medio);
+      color: var(--branco);
+      border: 2px solid var(--roxo-medio);
+      padding: 8px 20px;
+      border-radius: 100px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-header-wa:hover {
+      background: var(--roxo);
+      border-color: var(--roxo);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--texto-escuro);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--texto-escuro);
+      z-index: 1050;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--branco);
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .nav-mobile a:hover { color: var(--lilas); }
+
+    .nav-mobile .close-btn {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--branco);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ── IFRAME ── */
+    #vitrine-iframe {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav, .btn-header-wa { display: none; }
+      .hamburger { display: flex; }
+
+      #vitrine-iframe {
+        height: calc(100vh - 130px) !important;
+        bottom: 0;
+        padding-bottom: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (idêntico ao index) -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Brutos Ametista - Início">
+        <img src="favicon.png" alt="Brutos Ametista logo">
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="vitrine.html" class="active">Vitrine</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="https://wa.me/5519974027995" class="btn-header-wa" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i> Fale conosco
+        </a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação mobile">
+    <button class="close-btn" id="close-nav" aria-label="Fechar menu">
+      <i class="fas fa-times"></i>
+    </button>
+    <a href="index.html">Início</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#produtos">Produtos</a>
+    <a href="vitrine.html">Vitrine</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="https://wa.me/5519974027995" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </nav>
+
+  <!-- IFRAME CENTRAL -->
+  <iframe
+    id="vitrine-iframe"
+    src="https://nathaliastradiotto.egestor.com.br/vitrine/"
+    title="Vitrine de produtos Brutos Ametista"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('nav-mobile');
+    const closeNav  = document.getElementById('close-nav');
+
+    function openMenu() {
+      navMobile.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      navMobile.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      navMobile.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    closeNav.addEventListener('click', closeMenu);
+    navMobile.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
+  </script>
+</body>
+</html>
